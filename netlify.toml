@@ -1,0 +1,9 @@
+# Netlify Configuration for Public API Playground
+
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

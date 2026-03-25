@@ -1,0 +1,13 @@
+{
+  "name": "public-api-playground",
+  "version": "1.0.0",
+  "description": "Public API Explorer — Integrates Dog, Joke, RandomUser, and JSONPlaceholder APIs",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve . --port 3000"
+  },
+  "keywords": ["api", "playground", "javascript", "html", "css"],
+  "author": "",
+  "license": "MIT"
+}

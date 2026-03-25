@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public API Playground 🚀</title>
+  <meta name="description" content="Explore public APIs in a beautiful, interactive dashboard. Fetch random dogs, jokes, users, and posts — all in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════ HEADER ════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">API <span class="accent">Playground</span></span>
+      </div>
+      <nav class="header-nav">
+        <a href="#dog-section">🐕 Dogs</a>
+        <a href="#joke-section">😂 Jokes</a>
+        <a href="#user-section">👤 Users</a>
+        <a href="#posts-section">📝 Posts</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════ HERO ════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-orb orb-3"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✨ Live Public APIs</div>
+      <h1 class="hero-title">Public API <span class="gradient-text">Playground</span></h1>
+      <p class="hero-subtitle">Explore 4 live public APIs in one beautiful interactive dashboard. No keys. No config. Just click and discover.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">4</span><span class="stat-label">APIs</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Results</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">0</span><span class="stat-label">API Keys</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════ GRID ════════════════════════════════ -->
+  <main class="api-grid">
+
+    <!-- ── 1. DOG FINDER ── -->
+    <section id="dog-section" class="api-card card-dog">
+      <div class="card-header">
+        <div class="card-icon">🐕</div>
+        <div>
+          <h2 class="card-title">Dog Finder</h2>
+          <p class="card-subtitle">dog.ceo/api</p>
+        </div>
+        <span class="api-badge">GET</span>
+      </div>
+
+      <div class="card-body">
+        <div id="dog-image-wrap" class="image-wrap hidden">
+          <img id="dog-img" src="" alt="Random Dog" class="dog-img" />
+          <div id="dog-breed-badge" class="breed-badge"></div>
+        </div>
+        <div id="dog-placeholder" class="placeholder-state">
+          <div class="placeholder-icon">🦴</div>
+          <p>Click the button to fetch a random dog!</p>
+        </div>
+        <div id="dog-loading" class="loading-state hidden">
+          <div class="spinner"></div>
+          <p>Fetching a good boy…</p>
+        </div>
+        <div id="dog-error" class="error-state hidden">
+          <div class="error-icon">❌</div>
+          <p id="dog-error-msg">Something went wrong.</p>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button id="btn-dog" class="btn btn-primary" onclick="fetchDog()">
+          <span class="btn-icon">🐶</span> Get Dog
+        </button>
+        <button id="btn-copy-dog" class="btn btn-ghost hidden" onclick="copyDogUrl()">
+          <span class="btn-icon">📋</span> Copy URL
+        </button>
+      </div>
+      <div id="dog-url-display" class="url-chip hidden"></div>
+    </section>
+
+    <!-- ── 2. JOKE GENERATOR ── -->
+    <section id="joke-section" class="api-card card-joke">
+      <div class="card-header">
+        <div class="card-icon">😂</div>
+        <div>
+          <h2 class="card-title">Joke Generator</h2>
+          <p class="card-subtitle">official-joke-api.appspot.com</p>
+        </div>
+        <span class="api-badge">GET</span>
+      </div>
+
+      <div class="card-body">
+        <div id="joke-content" class="joke-content hidden">
+          <div class="joke-setup-wrap">
+            <span class="joke-label">Setup</span>
+            <p id="joke-setup" class="joke-setup"></p>
+          </div>
+          <div class="joke-divider">
+            <span class="punchline-reveal">🥁 Punchline!</span>
+          </div>
+          <div class="joke-punchline-wrap">
+            <span class="joke-label">Punchline</span>
+            <p id="joke-punchline" class="joke-punchline"></p>
+          </div>
+        </div>
+        <div id="joke-placeholder" class="placeholder-state">
+          <div class="placeholder-icon">🎭</div>
+          <p>Click below for a laugh!</p>
+        </div>
+        <div id="joke-loading" class="loading-state hidden">
+          <div class="spinner"></div>
+          <p>Finding something funny…</p>
+        </div>
+        <div id="joke-error" class="error-state hidden">
+          <div class="error-icon">❌</div>
+          <p id="joke-error-msg">Something went wrong.</p>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button id="btn-joke" class="btn btn-primary" onclick="fetchJoke()">
+          <span class="btn-icon">😄</span> Get Joke
+        </button>
+        <button id="btn-next-joke" class="btn btn-ghost hidden" onclick="fetchJoke()">
+          <span class="btn-icon">⏭️</span> Next Joke
+        </button>
+      </div>
+    </section>
+
+    <!-- ── 3. RANDOM USER ── -->
+    <section id="user-section" class="api-card card-user">
+      <div class="card-header">
+        <div class="card-icon">👤</div>
+        <div>
+          <h2 class="card-title">Random User</h2>
+          <p class="card-subtitle">randomuser.me/api</p>
+        </div>
+        <span class="api-badge">GET</span>
+      </div>
+
+      <div class="card-body">
+        <div id="user-content" class="user-content hidden">
+          <img id="user-avatar" src="" alt="User Avatar" class="user-avatar" />
+          <h3 id="user-name" class="user-name"></h3>
+          <div class="user-details">
+            <div class="user-detail-row">
+              <span class="detail-icon">📧</span>
+              <span id="user-email" class="detail-value"></span>
+            </div>
+            <div class="user-detail-row">
+              <span class="detail-icon">🌍</span>
+              <span id="user-country" class="detail-value"></span>
+            </div>
+            <div class="user-detail-row">
+              <span class="detail-icon">🎂</span>
+              <span id="user-age" class="detail-value"></span>
+            </div>
+            <div class="user-detail-row">
+              <span class="detail-icon">📞</span>
+              <span id="user-phone" class="detail-value"></span>
+            </div>
+          </div>
+        </div>
+        <div id="user-placeholder" class="placeholder-state">
+          <div class="placeholder-icon">🧑‍💻</div>
+          <p>Meet a random person from the internet!</p>
+        </div>
+        <div id="user-loading" class="loading-state hidden">
+          <div class="spinner"></div>
+          <p>Finding someone interesting…</p>
+        </div>
+        <div id="user-error" class="error-state hidden">
+          <div class="error-icon">❌</div>
+          <p id="user-error-msg">Something went wrong.</p>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button id="btn-user" class="btn btn-primary" onclick="fetchUser()">
+          <span class="btn-icon">🔍</span> Get User
+        </button>
+      </div>
+    </section>
+
+    <!-- ── 4. JSON PLACEHOLDER ── -->
+    <section id="posts-section" class="api-card card-posts">
+      <div class="card-header">
+        <div class="card-icon">📝</div>
+        <div>
+          <h2 class="card-title">JSON Placeholder</h2>
+          <p class="card-subtitle">jsonplaceholder.typicode.com</p>
+        </div>
+        <span class="api-badge">GET</span>
+      </div>
+
+      <!-- Tab selector -->
+      <div class="tab-bar">
+        <button class="tab-btn active" id="tab-posts" onclick="switchTab('posts')">Posts</button>
+        <button class="tab-btn" id="tab-comments" onclick="switchTab('comments')">Comments</button>
+        <button class="tab-btn" id="tab-albums" onclick="switchTab('albums')">Albums</button>
+        <button class="tab-btn" id="tab-photos" onclick="switchTab('photos')">Photos</button>
+      </div>
+
+      <div class="card-body">
+        <div id="posts-list" class="posts-list hidden"></div>
+        <div id="posts-placeholder" class="placeholder-state">
+          <div class="placeholder-icon">📚</div>
+          <p>Select a type and fetch data!</p>
+        </div>
+        <div id="posts-loading" class="loading-state hidden">
+          <div class="spinner"></div>
+          <p>Loading data…</p>
+        </div>
+        <div id="posts-error" class="error-state hidden">
+          <div class="error-icon">❌</div>
+          <p id="posts-error-msg">Something went wrong.</p>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button id="btn-posts" class="btn btn-primary" onclick="fetchPosts()">
+          <span class="btn-icon">📥</span> Fetch Data
+        </button>
+        <span id="posts-count-badge" class="result-badge hidden"></span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ════════════════════════════════ FOOTER ════════════════════════════════ -->
+  <footer class="site-footer">
+    <p>Built with ⚡ by <strong>Google Antigravity</strong> · All APIs are public &amp; free · No API keys required</p>
+    <p class="footer-links">
+      <a href="https://dog.ceo" target="_blank" rel="noopener noreferrer">Dog API</a> ·
+      <a href="https://official-joke-api.appspot.com" target="_blank" rel="noopener noreferrer">Joke API</a> ·
+      <a href="https://randomuser.me" target="_blank" rel="noopener noreferrer">RandomUser API</a> ·
+      <a href="https://jsonplaceholder.typicode.com" target="_blank" rel="noopener noreferrer">JSONPlaceholder</a>
+    </p>
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
