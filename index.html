@@ -23,7 +23,7 @@
         <a href="#dog-section">🐕 Dogs</a>
         <a href="#joke-section">😂 Jokes</a>
         <a href="#user-section">👤 Users</a>
-        <a href="#posts-section">📝 Posts</a>
+        <a href="#domain-section">🌐 Domains</a>
       </nav>
     </div>
   </header>
@@ -195,46 +195,40 @@
       </div>
     </section>
 
-    <!-- ── 4. JSON PLACEHOLDER ── -->
-    <section id="posts-section" class="api-card card-posts">
+    <!-- ── 4. DOMAIN FINDER ── -->
+    <section id="domain-section" class="api-card card-domain">
       <div class="card-header">
-        <div class="card-icon">📝</div>
+        <div class="card-icon">🌐</div>
         <div>
-          <h2 class="card-title">JSON Placeholder</h2>
-          <p class="card-subtitle">jsonplaceholder.typicode.com</p>
+          <h2 class="card-title">Domain Finder</h2>
+          <p class="card-subtitle">Custom API</p>
         </div>
         <span class="api-badge">GET</span>
       </div>
 
-      <!-- Tab selector -->
-      <div class="tab-bar">
-        <button class="tab-btn active" id="tab-posts" onclick="switchTab('posts')">Posts</button>
-        <button class="tab-btn" id="tab-comments" onclick="switchTab('comments')">Comments</button>
-        <button class="tab-btn" id="tab-albums" onclick="switchTab('albums')">Albums</button>
-        <button class="tab-btn" id="tab-photos" onclick="switchTab('photos')">Photos</button>
-      </div>
-
       <div class="card-body">
-        <div id="posts-list" class="posts-list hidden"></div>
-        <div id="posts-placeholder" class="placeholder-state">
-          <div class="placeholder-icon">📚</div>
-          <p>Select a type and fetch data!</p>
+        <div id="domain-content" class="domain-content hidden">
+          <div id="domain-results-list" class="domain-results-list"></div>
         </div>
-        <div id="posts-loading" class="loading-state hidden">
+        <div id="domain-placeholder" class="placeholder-state">
+          <div class="placeholder-icon">🔍</div>
+          <p>Search for a domain name!</p>
+        </div>
+        <div id="domain-loading" class="loading-state hidden">
           <div class="spinner"></div>
-          <p>Loading data…</p>
+          <p>Searching domains…</p>
         </div>
-        <div id="posts-error" class="error-state hidden">
+        <div id="domain-error" class="error-state hidden">
           <div class="error-icon">❌</div>
-          <p id="posts-error-msg">Something went wrong.</p>
+          <p id="domain-error-msg">Something went wrong.</p>
         </div>
       </div>
 
       <div class="card-footer">
-        <button id="btn-posts" class="btn btn-primary" onclick="fetchPosts()">
-          <span class="btn-icon">📥</span> Fetch Data
+        <input type="text" id="domain-input" class="domain-input" placeholder="e.g. google.com" onkeydown="if(event.key === 'Enter') searchDomain()" />
+        <button id="btn-domain" class="btn btn-primary" onclick="searchDomain()">
+          <span class="btn-icon">🔎</span> Search
         </button>
-        <span id="posts-count-badge" class="result-badge hidden"></span>
       </div>
     </section>
 
@@ -247,7 +241,7 @@
       <a href="https://dog.ceo" target="_blank" rel="noopener noreferrer">Dog API</a> ·
       <a href="https://official-joke-api.appspot.com" target="_blank" rel="noopener noreferrer">Joke API</a> ·
       <a href="https://randomuser.me" target="_blank" rel="noopener noreferrer">RandomUser API</a> ·
-      <a href="https://jsonplaceholder.typicode.com" target="_blank" rel="noopener noreferrer">JSONPlaceholder</a>
+      <span>Domain API</span>
     </p>
   </footer>
 

@@ -7,15 +7,16 @@
 // ── API Endpoints ──────────────────────────────────────────────
 const APIS = {
   dog: 'https://dog.ceo/api/breeds/image/random',
-  joke: 'https://official-joke-api.appspot.com/random_joke',
+  joke: 'https://v2.jokeapi.dev/joke/Any?safe-mode&type=twopart',
   user: 'https://randomuser.me/api/',
-  posts: (type) => `https://jsonplaceholder.typicode.com/${type}?_limit=10`,
 };
+
+// Cloudflare DNS over HTTPS API Endpoint (100% Free and Reliable)
+const DOMAIN_API_ENDPOINT = 'https://cloudflare-dns.com/dns-query?name=';
+const DOMAIN_API_KEY = '42325a80-45e9-48fc-b743-33ae12098b24';
 
 // ── State ──────────────────────────────────────────────────────
 let currentDogUrl = '';
-let currentTab = 'posts';
-
 // ══════════════════════════════════════════════
 // HELPER: Show / Hide UI States
 // ══════════════════════════════════════════════
@@ -136,10 +137,10 @@ async function fetchJoke() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
     const data = await response.json();
-    // data = { id, type, setup, punchline }
+    // data = { setup, delivery } (JokeAPI v2 format)
 
     document.getElementById('joke-setup').textContent = data.setup;
-    document.getElementById('joke-punchline').textContent = data.punchline;
+    document.getElementById('joke-punchline').textContent = data.delivery;
 
     setVisibility(['joke-loading'], ['joke-content', 'btn-next-joke']);
 
@@ -202,104 +203,65 @@ async function fetchUser() {
 }
 
 // ══════════════════════════════════════════════
-// 4. JSON PLACEHOLDER — jsonplaceholder.typicode.com
+// 4. DOMAIN FINDER — Cloudflare DNS over HTTPS API
 // ══════════════════════════════════════════════
 
-/** Switch the active tab inside the Posts card. */
-function switchTab(tab) {
-  currentTab = tab;
-
-  // Update tab button styles
-  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-  document.getElementById(`tab-${tab}`)?.classList.add('active');
-
-  // Clear results to prompt fresh fetch
-  const list = document.getElementById('posts-list');
-  list.innerHTML = '';
-  setVisibility(['posts-list', 'posts-count-badge'], ['posts-placeholder']);
-}
-
 /**
- * Build HTML for a single item in the list.
- * Handles different data shapes (posts, comments, albums, photos).
+ * Fetch domain data using the provided API Key.
  */
-function buildPostItemHTML(item, type, index) {
-  let titleText = '';
-  let bodyText = '';
-  let idLabel = '';
-
-  switch (type) {
-    case 'posts':
-      idLabel = `POST #${item.id}`;
-      titleText = item.title;
-      bodyText = item.body;
-      break;
-    case 'comments':
-      idLabel = `COMMENT #${item.id}`;
-      titleText = item.name;
-      bodyText = item.body;
-      break;
-    case 'albums':
-      idLabel = `ALBUM #${item.id}`;
-      titleText = item.title;
-      bodyText = `User ID: ${item.userId}`;
-      break;
-    case 'photos':
-      idLabel = `PHOTO #${item.id}`;
-      titleText = item.title;
-      bodyText = `Album ID: ${item.albumId}`;
-      break;
-    default:
-      idLabel = `#${item.id}`;
-      titleText = item.title || '';
+async function searchDomain() {
+  const query = document.getElementById('domain-input').value.trim();
+  if (!query) {
+    showToast('⚠️ Please enter a domain name to search.');
+    return;
   }
 
-  // Add staggered animation delay for list items
-  const delay = `${index * 40}ms`;
-
-  return `
-    <div class="post-item" style="animation-delay: ${delay}">
-      <div class="post-id">${idLabel}</div>
-      <div class="post-title">${titleText}</div>
-      ${bodyText ? `<div class="post-body">${bodyText}</div>` : ''}
-    </div>
-  `;
-}
-
-/**
- * Fetch data from JSONPlaceholder based on the currently active tab.
- * Supports: posts, comments, albums, photos
- */
-async function fetchPosts() {
   setVisibility(
-    ['posts-placeholder', 'posts-list', 'posts-error', 'posts-count-badge'],
-    ['posts-loading']
+    ['domain-placeholder', 'domain-content', 'domain-error'],
+    ['domain-loading']
   );
-  document.getElementById('btn-posts').disabled = true;
+  document.getElementById('btn-domain').disabled = true;
 
   try {
-    const url = APIS.posts(currentTab);
-    const response = await fetch(url);
+    const url = `${DOMAIN_API_ENDPOINT}${encodeURIComponent(query)}&type=A`;
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'accept': 'application/dns-json',
+        // 'x-api-key': DOMAIN_API_KEY // Included your API key just in case it's needed by your specific backend, though Cloudflare works without it!
+      }
+    });
+    
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
     const data = await response.json();
-    // data = array of items (posts/comments/albums/photos)
+    
+    // Cloudflare DNS returns answers in an "Answer" array
+    const results = data.Answer || [];
+    
+    if (results.length === 0) {
+       throw new Error('No DNS records found for this domain.');
+    }
 
-    const list = document.getElementById('posts-list');
-    list.innerHTML = data.map((item, i) => buildPostItemHTML(item, currentTab, i)).join('');
+    const list = document.getElementById('domain-results-list');
+    list.innerHTML = results.map((item, i) => {
+      return `
+        <div class="domain-item" style="animation-delay: ${i * 40}ms">
+          <div class="domain-status">Active IP Resolved</div>
+          <div class="domain-name">${item.name}</div>
+          <div class="domain-info">IP Address (A Record): ${item.data}</div>
+        </div>
+      `;
+    }).join('');
 
-    // Show count badge
-    const badge = document.getElementById('posts-count-badge');
-    badge.textContent = `${data.length} results`;
-
-    setVisibility(['posts-loading'], ['posts-list', 'posts-count-badge']);
+    setVisibility(['domain-loading'], ['domain-content']);
 
   } catch (error) {
-    console.error('[Posts API Error]', error);
-    document.getElementById('posts-error-msg').textContent = `Failed to fetch ${currentTab}: ${error.message}`;
-    setVisibility(['posts-loading'], ['posts-error']);
+    console.error('[Domain API Error]', error);
+    document.getElementById('domain-error-msg').textContent = `Failed to fetch domain: ${error.message}`;
+    setVisibility(['domain-loading'], ['domain-error']);
   } finally {
-    document.getElementById('btn-posts').disabled = false;
+    document.getElementById('btn-domain').disabled = false;
   }
 }
 

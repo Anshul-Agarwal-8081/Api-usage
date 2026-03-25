@@ -5,7 +5,7 @@
   "main": "index.html",
   "scripts": {
     "start": "npx serve .",
-    "dev": "npx serve . --port 3000"
+    "dev": "npx serve . -l 3000"
   },
   "keywords": ["api", "playground", "javascript", "html", "css"],
   "author": "",

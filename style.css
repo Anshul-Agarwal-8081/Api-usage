@@ -243,7 +243,7 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
 .card-dog:hover { border-color: rgba(249, 115, 22, 0.5); box-shadow: var(--shadow-card), 0 0 60px rgba(249, 115, 22, 0.1); }
 .card-joke:hover { border-color: rgba(250, 204, 21, 0.5); box-shadow: var(--shadow-card), 0 0 60px rgba(250, 204, 21, 0.1); }
 .card-user:hover { border-color: rgba(34, 211, 238, 0.5); box-shadow: var(--shadow-card), 0 0 60px rgba(34, 211, 238, 0.1); }
-.card-posts:hover { border-color: rgba(167, 139, 250, 0.5); box-shadow: var(--shadow-card), 0 0 60px rgba(167, 139, 250, 0.1); }
+.card-domain:hover { border-color: rgba(167, 139, 250, 0.5); box-shadow: var(--shadow-card), 0 0 60px rgba(167, 139, 250, 0.1); }
 
 /* ── Card Header ── */
 .card-header {
@@ -553,31 +553,24 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
 .detail-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ══════════════════════════════════════════════
-   POSTS CARD SPECIFICS
+   DOMAIN CARD SPECIFICS
    ══════════════════════════════════════════════ */
-.tab-bar {
-  display: flex;
-  gap: 0.35rem;
-  padding: 1rem 1.5rem 0;
-}
-.tab-btn {
-  padding: 0.4rem 0.9rem;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  background: transparent;
-  color: var(--text-muted);
-  border: 1px solid transparent;
+.domain-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-btn);
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  outline: none;
   transition: var(--transition);
 }
-.tab-btn:hover { background: rgba(255,255,255,0.06); color: var(--text-secondary); }
-.tab-btn.active {
-  background: rgba(167, 139, 250, 0.15);
-  border-color: rgba(167, 139, 250, 0.35);
-  color: #c4b5fd;
+.domain-input:focus {
+  border-color: var(--posts-accent);
+  background: rgba(255, 255, 255, 0.08);
 }
-
-.posts-list {
+.domain-results-list {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -588,10 +581,10 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
   scrollbar-color: rgba(139,92,246,0.4) transparent;
   animation: slideUp 0.4s ease;
 }
-.posts-list::-webkit-scrollbar { width: 4px; }
-.posts-list::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.4); border-radius: 4px; }
+.domain-results-list::-webkit-scrollbar { width: 4px; }
+.domain-results-list::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.4); border-radius: 4px; }
 
-.post-item {
+.domain-item {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-color);
   border-radius: 12px;
@@ -599,32 +592,24 @@ button { cursor: pointer; font-family: inherit; border: none; outline: none; }
   transition: var(--transition);
   animation: fadeInItem 0.3s ease both;
 }
-@keyframes fadeInItem { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
-.post-item:hover { background: rgba(255,255,255,0.07); border-color: rgba(167,139,250,0.3); }
-.post-id {
+.domain-item:hover { background: rgba(255,255,255,0.07); border-color: rgba(167,139,250,0.3); }
+.domain-status {
   font-size: 0.7rem;
   font-weight: 700;
   color: var(--posts-accent);
   margin-bottom: 4px;
   letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
-.post-title {
+.domain-name {
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 3px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
-.post-body {
+.domain-info {
   font-size: 0.78rem;
   color: var(--text-muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
   line-height: 1.5;
 }
 
